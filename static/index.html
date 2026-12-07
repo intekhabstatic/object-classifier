@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Identify what's in your image with an AI-powered MobileNetV2 classifier.">
+  <title>Objectify — AI Image Classifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Objectify home"><span class="brand-mark">◈</span><span>objectify<span class="brand-dot">.</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span> AI ENGINE ONLINE <span class="divider">/</span> MOBILENETV2</div>
+    <a class="github-link" href="https://github.com/intekhabstatic/object-classifier" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="sparkle">✳</span> INTELLIGENCE, IN A PICTURE</div>
+      <h1>See beyond<br>the <span>pixels.</span></h1>
+      <p class="hero-copy">Drop in an image. Let AI uncover what’s inside.<br class="desktop-only"> Fast, simple image recognition powered by deep learning.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading"><div><span class="step">01</span><h2>Upload an image</h2></div><span class="format-note">JPG · PNG · WEBP <i>MAX 10 MB</i></span></div>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose an image to classify">
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="upload-content" id="uploadPrompt">
+          <div class="upload-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <strong>Drag your image here</strong><span>or <b>browse files</b> from your device</span>
+          <small>Your image stays yours. It is processed for this prediction only.</small>
+        </div>
+        <div class="preview-wrap" id="previewWrap" hidden><img id="preview" alt="Selected image preview"><div class="preview-overlay"><span id="fileName"></span><button type="button" id="changeImage" class="text-button">Change image ↗</button></div></div>
+      </div>
+
+      <div class="controls"><label for="topK">PREDICTION DEPTH <span id="topKValue">5 results</span></label><input id="topK" type="range" min="1" max="5" value="5"><div class="range-labels"><span>TOP 1</span><span>TOP 5</span></div></div>
+      <button class="classify-button" id="classifyButton" disabled><span class="button-label">Analyze image <span>↗</span></span><span class="spinner" hidden></span></button>
+      <p class="error-message" id="errorMessage" role="alert" hidden></p>
+
+      <section class="results" id="results" hidden aria-live="polite">
+        <div class="results-heading"><div><span class="step">02</span><h2>Recognition results</h2></div><span class="success-pill"><i></i> ANALYSIS COMPLETE</span></div>
+        <div class="best-result" id="bestResult"></div>
+        <div class="other-results" id="otherResults"></div>
+        <p class="disclaimer">Confidence scores represent the model’s relative prediction scores, not a guarantee of correctness. This model classifies the full image and does not draw object-detection boxes.</p>
+        <button class="reset-button" id="resetButton">↺ &nbsp; Analyze another image</button>
+      </section>
+    </section>
+    <footer><span>BUILT WITH <b>♥</b> & DEEP LEARNING</span><span>© 2026 OBJECTIFY <i>·</i> BY INTEKHAB ALAM</span></footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
